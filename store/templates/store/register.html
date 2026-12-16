@@ -1,0 +1,33 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - BUYORA</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>BUYORA</h1>
+        <a href="/">Home</a>
+    </header>
+
+    <main class="container">
+        <div class="product-card">
+            <h2>Create Your Account</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+        </div>
+    </main>
+
+</body>
+</html>

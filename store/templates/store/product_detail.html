@@ -1,0 +1,44 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }} - BUYORA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>BUYORA</h1>
+            <p>Your everyday shopping destination!</p>
+        </div>
+        <a href="/">Back to Home</a>
+    </header>
+
+    <main class="container">
+        <div class="product-card">
+            {% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+{% endif %}
+            <h2>{{ product.name }}</h2>
+            <h3 class="price">₹{{ product.price }}</h3>
+            <p>Category: {{ product.category }}</p>
+            <p>{{ product.description }}</p>
+            <p>Available Stock: {{ product.stock }}</p>
+             <form method="POST" action="{% url 'add_to_cart' product.id %}">
+    {% csrf_token %}
+    <button type="submit">Add to Cart</button>
+</form>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 BUYORA. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

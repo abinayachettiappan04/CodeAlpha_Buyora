@@ -1,0 +1,125 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BUYORA - Online Shopping</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div>
+            <h1>BUYORA</h1>
+            <p>Your everyday shopping destination!</p>
+        </div>
+
+        <div>
+            {% if user.is_authenticated %}
+                <span>Hi, {{ user.username }}!</span>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+
+            <a href="{% url 'cart' %}">Cart 🛒</a>
+        </div>
+    </header>
+
+    <!-- CATEGORY NAVIGATION -->
+    <nav class="category-nav">
+        <a href="/">All Products</a>
+        <a href="/?q=Electronics">Electronics</a>
+        <a href="/?q=Fashion">Fashion</a>
+        <a href="/?q=Beauty">Beauty</a>
+        <a href="/?q=Home">Home & Living</a>
+        <a href="/?q=Accessories">Accessories</a>
+    </nav>
+
+    <!-- WELCOME BANNER -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <p class="hero-tag">WELCOME TO BUYORA</p>
+            <h2>Find Your Everyday Favourites!</h2>
+            <p>
+                Discover amazing products, explore your style
+                and enjoy shopping all in one place.
+            </p>
+            <a href="#products" class="shop-button">Shop Now →</a>
+        </div>
+    </section>
+
+    <!-- SEARCH BAR -->
+    <form method="GET" action="" class="search-section">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search for products..."
+            value="{{ query|default:'' }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- PRODUCTS -->
+    <main class="container" id="products">
+
+        <h2>Explore Our Products 💗</h2>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+                <div class="product-card">
+                    {% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+{% endif %}
+
+                    <h3>
+                        <a href="{% url 'product_detail' product.id %}">
+                            {{ product.name }}
+                        </a>
+                    </h3>
+
+                    <p>Category: {{ product.category }}</p>
+
+                    <p class="price">₹{{ product.price }}</p>
+
+                    <p>{{ product.description }}</p>
+
+                    <p>Available Stock: {{ product.stock }}</p>
+
+                    {% if product.stock > 0 %}
+                        <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                            {% csrf_token %}
+                            <button type="submit">Add to Cart 🛒</button>
+                        </form>
+                    {% else %}
+                        <p class="out-of-stock">Out of Stock</p>
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <p>No products available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>BUYORA 💗</h3>
+        <p>Your everyday shopping destination!</p>
+        <p>© 2026 BUYORA. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
